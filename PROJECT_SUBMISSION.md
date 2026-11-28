@@ -2,18 +2,18 @@
 
 ## 1. Team details
 
-- **Team name:**
-- **Team leader:**
-- **Team members:**
-- **College / institution:**
-- **Contact email or phone (team leader):**
+- **Team name: Graphene**
+- **Team leader: Mohammed Hazil**
+- **Team members:Hazil, Daniel, Ahad**
+- **College / institution:Model Engineering College**
+- **Contact email or phone (team leader):9567824370**
 
 ## 2. Project overview
 
-- **Project title:**
-- **Problem statement:**
-- **Proposed solution:**
-- **Who benefits from this project?**
+- **Project title:Save the Pappadam**
+- **Problem statement:Save the Pappadam before it gets wrecked**
+- **Proposed solution:Solve the puzzle**
+- **Who benefits from this project?: Pappadam and ofcourse us**
 
 ## 3. Technical details
 
