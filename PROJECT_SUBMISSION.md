@@ -17,7 +17,7 @@
 
 ## 3. Technical details
 
-- **Hardware / components used: ESP32, keypad, battery, dc motors, lcd display, servo **
+- **Hardware / components used: ESP32, keypad, battery, dc motors, lcd display, servo**
 - **Software / programming languages / frameworks used:**
 - **Sensors, boards, or modules used:esp32**
 - **Communication protocols / connectivity (if any): An app is made to solve the puzzles**
