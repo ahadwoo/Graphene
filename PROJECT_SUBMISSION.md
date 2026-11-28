@@ -4,15 +4,15 @@
 
 - **Team name: Graphene**
 - **Team leader: Mohammed Hazil**
-- **Team members:Hazil, Daniel, Ahad**
-- **College / institution:Model Engineering College**
-- **Contact email or phone (team leader):9567824370**
+- **Team members: Hazil, Daniel, Ahad**
+- **College / institution: Model Engineering College**
+- **Contact email or phone (team leader): 9567824370**
 
 ## 2. Project overview
 
-- **Project title:Save the Pappadam**
+- **Project title: Pappacalypse**
 - **Problem statement: Crush the Pappadam**
-- **Proposed solution:Solve the puzzle**
+- **Proposed solution: Solve the puzzle**
 - **Who benefits from this project?: Hands from getting oily**
 
 ## 3. Technical details
