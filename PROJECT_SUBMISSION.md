@@ -30,7 +30,7 @@ The puzzles Explain how your project works. Include the main steps, architecture
 ## 5. Setup and usage
 
 1.Build the frame where the pappadam sits(bottom platform), the components and the weight sits(top platform) 
-2.Fix the components List the requirements and step-by-step instructions needed to build, install, run, or test the project
+\n2.Fix the components List the requirements and step-by-step instructions needed to build, install, run, or test the project
 
 ## 6. Demo
 
