@@ -17,21 +17,21 @@
 
 ## 3. Technical details
 
-- **Hardware / components used: **
+- **Hardware / components used: ESP32, keypad, battery, dc motors, lcd display **
 - **Software / programming languages / frameworks used:**
-- **Sensors, boards, or modules used:**
-- **Communication protocols / connectivity (if any):**
+- **Sensors, boards, or modules used:esp32**
+- **Communication protocols / connectivity (if any): An app is made to solve the puzzles**
 
 ## 4. Implementation
 
 The goal is to crush the pappadam by solving a few puzzles. 
-The puzzles Explain how your project works. Include the main steps, architecture, and important design decisions.
+The puzzles are primarily through the app we created, install the app and solve the puzzles to get the pappadam crushed, if it fails the machine walks away from you. If the puzzles are solved the weight is tipped off by a servo and the pappadam is wrecked. Explain how your project works. Include the main steps, architecture, and important design decisions.
 
 ## 5. Setup and usage
 
-1.Build the frame where the pappadam sits(bottom platform), the components and the weight sits(top platform) 
+1.Build the frame where the pappadam sits on the lower platform of the frame, it is attached to the frame where the components and weight is placed which is on the top platform. The weight requires to be dropped from a height which is why it is on the top platform
 
-2.Fix the components List the requirements and step-by-step instructions needed to build, install, run, or test the project
+2.Fix the components, battery is on the bottom, keypad is on the top where pin should be typed after the mobile puzzle List the requirements and step-by-step instructions needed to build, install, run, or test the project
 
 ## 6. Demo
 
