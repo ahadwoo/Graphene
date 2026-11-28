@@ -11,9 +11,9 @@
 ## 2. Project overview
 
 - **Project title:Save the Pappadam**
-- **Problem statement:Save the Pappadam before it gets wrecked**
+- **Problem statement: Crush the Pappadam**
 - **Proposed solution:Solve the puzzle**
-- **Who benefits from this project?: Pappadam and ofcourse us**
+- **Who benefits from this project?: Hands from getting oily**
 
 ## 3. Technical details
 
@@ -38,7 +38,7 @@ List the requirements and step-by-step instructions needed to build, install, ru
 
 ## 7. Challenges and future improvements
 
-- **Challenges faced:**
+- **Challenges faced: Microcontroller wouldn't work**
 - **How you addressed them:**
 - **What would you improve next?**
 
@@ -48,7 +48,7 @@ List tutorials, libraries, datasets, open-source projects, and other resources u
 
 ## 9. Declaration
 
-Confirm that the submitted work is your team's work and that all third-party material is appropriately credited.
-
-- **Team leader name:**
+Confirm that the submitted work is your team's work and that all third-party material is appropriately credited
+**This absolute useless work is done by the team Graphene**
+- **Team leader name: Hazil**
 - **Date:**
