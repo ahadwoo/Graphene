@@ -25,7 +25,7 @@
 ## 4. Implementation
 
 The goal is to crush the pappadam by solving a few puzzles. 
-The puzzles are primarily through the app we created, install the app and solve the puzzles to get the pappadam crushed, if it fails the machine walks away from you. If the puzzles are solved the weight is tipped off by a servo and the pappadam is wrecked. Explain how your project works
+The puzzles are primarily through the app we created, install the app and solve the puzzles to get the pappadam crushed, if it fails the machine walks away from you. If the puzzles are solved the weight is tipped off by a servo and the pappadam is wrecked.
 
 ## 5. Setup and usage
 
@@ -33,11 +33,13 @@ The puzzles are primarily through the app we created, install the app and solve 
 
 2.Fix the components, battery is on the bottom, keypad is on the top where pin should be typed after the mobile puzzle, upload code into esp
 
-3. puzzle app is installed from the puzzle app folder in the repo, and the device is turned on pappadam is kept in the lower platform
+3. puzzle app is installed from the puzzle app folder in the repo, and the device is turned on ,pappadam is kept in the lower platform
    
 4.connect the APPOCALYPSE wifi network. run the app
 
-5. A Detailed Readme file is added in the repo named REAMDE_Project.md
+5. Solve the puzzle to crush the pappadam
+
+A Detailed Readme file is added in the repo named REAMDE_Project.md
 
 ## 6. Demo
 
