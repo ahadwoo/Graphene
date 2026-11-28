@@ -47,7 +47,7 @@ The puzzles are primarily through the app we created, install the app and solve 
 
 ## 7. Challenges and future improvements
 
-- **Challenges faced: The fall Mechanism **
+- **Challenges faced: The fall Mechanism**
 - **How you addressed them: Cut a hole in the top platform so the servo can push it through**
 - **What would you improve next? a good falling mechanism and will try to powderify the pappadam, adding more dramatic methods to traumatize the pappadam**
 
