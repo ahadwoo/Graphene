@@ -48,7 +48,6 @@ List tutorials, libraries, datasets, open-source projects, and other resources u
 
 ## 9. Declaration
 
-Confirm that the submitted work is your team's work and that all third-party material is appropriately credited
 **This absolute useless work is done by the team Graphene**
 - **Team leader name: Hazil**
 - **Date:**
