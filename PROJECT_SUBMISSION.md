@@ -39,6 +39,8 @@ The puzzles are primarily through the app we created, install the app and solve 
 
 5. Solve the puzzle to crush the pappadam
 
+note: The enter button in the keypad is #
+
 A Detailed Readme file is added in the repo named REAMDE_Project.md
 
 ## 6. Demo
