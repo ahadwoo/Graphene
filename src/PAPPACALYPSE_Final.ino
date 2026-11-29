@@ -5,8 +5,8 @@
 // Leads, in red/yellow/blue/green order: each input to GND through a
 // removable jumper. Start with all four connected. Inputs are 3.3 V only.
 // GPIO4: logic input of an active-HIGH, 3.3 V compatible relay module
-// for a low-voltage indicator. Provide a hardware pull-down for reset.
-// Never connect a bare relay coil directly to a GPIO. No mechanical load.
+// for the fan relay control input. Pull IN down to GND for OFF during reset.
+// Never connect a bare relay coil directly to a GPIO.
 #include <Arduino.h>
 #include <WiFi.h>
 #include <WebServer.h>
@@ -14,12 +14,13 @@
 #include <LiquidCrystal_I2C.h>
 #include <Keypad.h>
 #include <esp_random.h>
+#include <driver/gpio.h>
 
 // GPIO2: active-HIGH 3.3 V buzzer module logic input; keep LOW at boot.
 // GPIO27: hobby servo signal. Separate rated supply, shared ground.
 // Set endpoints to the tested travel of the unloaded servo before fitting a horn.
 const uint8_t BUZZER = 2, SERVO = 27;
-const unsigned HOME_US = 1500, EXTENDED_US = 1720; // conservative initial travel
+const unsigned HOME_US = 500, EXTENDED_US = 2400; // Nominal full travel for a positional SG90; calibrate to the actual servo.
 bool pwmReady = false, returning = false;
 bool servoPulse(unsigned us) { return ledcWrite(SERVO,(us*65535UL+10000)/20000); }
 const uint8_t RELAY = 4, LCD_ADDR = 0x27;
@@ -31,15 +32,16 @@ char keys[4][3] = {{'1','2','3'},{'4','5','6'},{'7','8','9'},{'*','0','#'}};
 Keypad pad(makeKeymap(keys), rows, cols, 4, 3);
 LiquidCrystal_I2C lcd(LCD_ADDR, 16, 2);
 WebServer web(80);
-enum Phase { Idle, Pin, PinPenalty, ConnectLeads, Wires, WirePenalty, RelayReady, ServoReady, ServoRun, Won };
+enum Phase { Idle, Pin, PinPenalty, ConnectLeads, Wires, WirePenalty, ServoRun, Won, ServoFault };
 Phase phase = Idle;
-const char* names[] = {"idle","pin","pinPenalty","connect","wires","wirePenalty","relayReady","servoReady","servoRun","won"};
+const char* names[] = {"idle","pin","pinPenalty","connect","wires","wirePenalty","servoRun","won","servoFault"};
 String roundId;
 char pin[5], entered[5];
 uint8_t count = 0, clue = 0, used = 0;
 bool overflowed = false, lcdPresent = false;
 uint32_t mistakes = 0, phaseTime = 0, stableSince = 0;
 uint8_t lastRaw = 0;
+
 
 void setPhase(Phase next);
 void displayLines(const char* first, const char* second) {
@@ -82,13 +84,6 @@ void startRound() {
   snapshot();
 }
 void readKey(char key) {
-  if (key=='#' && phase==RelayReady) {
-    setPhase(WirePenalty); displayLines("POLYADI MONEE",""); return;
-  }
-  if (key=='#' && phase==ServoReady) {
-    if (!pwmReady || !servoPulse(EXTENDED_US)) {displayLines("Servo PWM error","Check setup");return;}
-    returning=false; setPhase(ServoRun); displayLines("Servo cycle",""); return;
-  }
   if (phase != Pin || !key) return;
   if (key == '*') { resetEntry(); displayLines("Enter PIN","# to submit"); return; }
   if (key == '#') {
@@ -118,14 +113,22 @@ void readLeads() {
     if (fresh & (fresh-1)) { used = 0; setPhase(ConnectLeads); displayLines("One at a time","Reconnect leads"); return; }
     used |= fresh;
     if (fresh == (1 << winners[clue])) {
-      setPhase(ServoReady); displayLines("Winning wire","# for servo");
+      if (!pwmReady || !servoPulse(EXTENDED_US)) {
+        pwmReady = false;
+        setPhase(ServoFault);
+        displayLines("Servo PWM error", "Check D27/reset");
+        return;
+      }
+      returning = false;
+      setPhase(ServoRun);
+      displayLines("Winning wire", "Servo cycle");
     } else {
-      setPhase(RelayReady); displayLines("Wrong wire","# for relay cue");
+      setPhase(WirePenalty); displayLines("POLYADI MONEE","Try another");
     }
   }
 }
 void setup() {
-  digitalWrite(RELAY,LOW); pinMode(RELAY,OUTPUT);
+  gpio_set_level(GPIO_NUM_4, LOW); pinMode(RELAY, OUTPUT); digitalWrite(RELAY, LOW);
   pinMode(BUZZER,OUTPUT); digitalWrite(BUZZER,LOW);
   pwmReady=ledcAttach(SERVO,50,16) && servoPulse(HOME_US);
   for (uint8_t p : leads) pinMode(p,INPUT_PULLUP);
@@ -142,7 +145,7 @@ void loop() {
   if (phase==PinPenalty && elapsed>=180) digitalWrite(BUZZER,LOW);
   if (phase==ServoRun && !returning && elapsed>=500) {
     if (servoPulse(HOME_US)) returning=true;
-    else {pwmReady=false;setPhase(ServoReady);displayLines("Servo PWM error","Check setup");}
+    else {pwmReady=false;setPhase(ServoFault);displayLines("Servo PWM error","Check setup");}
   }
   if (phase==ServoRun && returning && elapsed>=1000) {setPhase(Won);displayLines("PAPADAM PODI","AAYI");}
   if (millis() - phaseTime >= penaltyMs) {
