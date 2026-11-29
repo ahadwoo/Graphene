@@ -73,7 +73,7 @@ A Detailed Readme file is added in the repo named REAMDE_Project.md
 
 ## 6. Demo
 
-- **Demo video link (if available):**
+- **Demo video link (if available): https://drive.google.com/drive/folders/1gvvH0jJsW74LTsrxhYF6oQSEsYl9KM99?usp=drive_link**
 - **Photos / screenshots:** Add them to the `media/` folder.
 - **Circuit diagram / CAD / block diagram:** Add files to the `hardware/` folder.
 
