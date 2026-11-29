@@ -24,20 +24,48 @@
 
 ## 4. Implementation
 
-The goal is to crush the pappadam by solving a few puzzles. 
-The puzzles are primarily through the app we created, install the app and solve the puzzles to get the pappadam crushed, if it fails the machine walks away from you. If the puzzles are solved the weight is tipped off by a servo and the pappadam is wrecked.
+1. Hardware Architecture
+The system is controlled by an ESP32 mounted on the upper platform, with the pappadam placed on the lower platform directly beneath the weighted drop mechanism. The ESP32 interfaces with:
+
+A matrix keypad for PIN entry and # confirmation.
+
+An LCD screen for live machine status and feedback.
+
+Four cuttable wires wired as digital inputs (reading intact vs. cut states) for the bomb-defusal stage.
+
+A servo/actuator to push the suspended weight onto the pappadam upon puzzle completion.
+
+A drive mechanism triggered on failure so the machine physically runs away from the user.
+
+2. Mobile App & Wi-Fi Integration
+The ESP32 hosts a local Wi-Fi network (pappacalypse). Users connect their phone and open PAPPACALYPSE.apk, which guides them through two software stages—a number-scrolling CAPTCHA and an accelerometer-based tilt maze—before revealing the keypad PIN and the tricky wire-cutting hints.
+
+3. Execution Flow
+
+The user completes the CAPTCHA and tilt maze in the app to unlock the PIN.
+
+Entering the correct PIN followed by # on the physical keypad unlocks the 4-wire stage.
+
+Cutting the correct wire triggers the drop mechanism to wreck the pappadam below.
+
+Failing the puzzles triggers the escape routine, causing the machine to run away.
 
 ## 5. Setup and usage
 
-1.Build the frame where the pappadam sits on the lower platform of the frame, it is attached to the frame where the components and weight is placed which is on the top platform. The weight requires to be dropped from a height which is why it is on the top platform
 
-2.Fix the components, battery is on the bottom, keypad is on the top where pin should be typed after the mobile puzzle, upload code into esp
-
-3. puzzle app is installed from the puzzle app folder in the repo, and the device is turned on ,pappadam is kept in the lower platform
+1. puzzle app is installed from the puzzle app folder in the repo, and the device is turned on ,pappadam is kept in the lower platform
    
-4.connect the APPOCALYPSE wifi network. run the app
+2.connect the APPOCALYPSE wifi network. run the app
 
-5. Solve the puzzle to crush the pappadam
+3. Solve the puzzles in the app
+
+4. enter the correct pin using the physical keypad
+
+5. use the hints in the app to cut the coloured wires
+
+6. enjoy the crushed pappadam
+
+7. if failed , the machine runs away
 
 note: The enter button in the keypad is #
 
