@@ -53,19 +53,21 @@ Failing the puzzles triggers the escape routine, causing the machine to run away
 ## 5. Setup and usage
 
 
-1. puzzle app is installed from the puzzle app folder in the repo, and the device is turned on ,pappadam is kept in the lower platform
+1. puzzle app is installed from the shared google drive folder link - https://drive.google.com/drive/folders/1u4pvamh5VH0w8HJGXq6iVjhEsxSTzz_d?usp=drive_link
+
+2. the device is turned on ,pappadam is kept in the lower platform
    
-2.connect the APPOCALYPSE wifi network. run the app
+3.connect the APPOCALYPSE wifi network. run the app
 
-3. Solve the puzzles in the app
+4. Solve the puzzles in the app
 
-4. enter the correct pin using the physical keypad
+5. enter the correct pin using the physical keypad
 
-5. use the hints in the app to cut the coloured wires
+6. use the hints in the app to cut the coloured wires
 
-6. enjoy the crushed pappadam
+7. enjoy the crushed pappadam
 
-7. if failed , the machine runs away
+8. if failed , the machine runs away
 
 note: The enter button in the keypad is #
 
