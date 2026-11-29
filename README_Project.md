@@ -16,7 +16,7 @@ And if you mess up? **The machine literally runs away from you.**
 
 ### Step 2: Get the Companion App
 
-** Go to the drive link and install the app -** https://drive.google.com/drive/folders/1u4pvamh5VH0w8HJGXq6iVjhEsxSTzz_d?usp=drive_link
+* Go to the drive link and install the app - https://drive.google.com/drive/folders/1u4pvamh5VH0w8HJGXq6iVjhEsxSTzz_d?usp=drive_link
 
 * Download **`PAPPACALYPSE.apk`** onto your Android phone and install it. *(Enable "Install from unknown sources" if prompted.)*
 
